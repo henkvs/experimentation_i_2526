@@ -1,4 +1,4 @@
-# Programming Psychological Experiments using  OpenSesame and python (academic year 2025-2026)
+# Programming Psychological Experiments using  OpenSesame and python (academic year 2025-2026 test)
 
 > **Note**:  This course has been updated to use OpenSesame 4.1. Because version 4 may introduce some backwards-incompatible changes (e.g., in variable referencing, conditional syntax, logging behaviour), please be aware that some examples from earlier versions of this book will no longer work unchanged in this version.
 
