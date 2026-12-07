@@ -1,4 +1,4 @@
-name: Build Jupyter Book
+name: Build and publish Jupyter Book
 
 on:
   push:
@@ -7,6 +7,12 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -27,7 +33,18 @@ jobs:
         run: jupyter-book build .
 
       - name: Upload generated book
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: jupyter-book-html
           path: _build/html
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Publish book
+        id: deployment
+        uses: actions/deploy-pages@v4
